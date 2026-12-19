@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.13)
 
-set(CMAKE_TOOLCHAIN_FILE ${CMAKE_CURRENT_SOURCE_DIR}/vcpkg/scripts/buildsystems/vcpkg.cmake)
+option(FINGERPRINT_OCV_USE_VCPKG "Use the bundled vcpkg dependencies" ON)
+if (FINGERPRINT_OCV_USE_VCPKG)
+    set(CMAKE_TOOLCHAIN_FILE ${CMAKE_CURRENT_SOURCE_DIR}/vcpkg/scripts/buildsystems/vcpkg.cmake)
+endif()
 set(LIBEVENT_FIND_PACKAGE ON)
 
 project(fingerprint-ocv)
