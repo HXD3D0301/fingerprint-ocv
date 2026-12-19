@@ -127,6 +127,19 @@ void Manager::start()
     if (not _running) {
         _running = true;
         get_loop().task_new<WorkerManager>(_dbus.get_connection(), this);
+
+        DBusError error;
+        dbus_error_init(&error);
+        dbus_bus_request_name(
+            _dbus.get_connection(),
+            "net.reactivated.Fprint",
+            DBUS_NAME_FLAG_REPLACE_EXISTING,
+            &error);
+
+        if (dbus_error_is_set(&error) != FALSE) {
+            jinx_log_error() << "dbus_bus_request_name failed: " << error.message << std::endl;
+            dbus_error_free(&error);
+        }
     }
 }
 

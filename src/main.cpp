@@ -86,18 +86,6 @@ int main(int argc, const char* argv[])
         return -1;
     }
 
-    int ret = dbus_bus_request_name(
-        conn, 
-        "net.reactivated.Fprint", 
-        DBUS_NAME_FLAG_REPLACE_EXISTING, 
-        &error);
-
-    if (dbus_error_is_set(&error) != FALSE) {
-        jinx_log_error() << "dbus_bus_request_name failed: " << error.message << std::endl; 
-        dbus_error_free(&error);
-        return -1;
-    }
-    
     libevent::EventEngineLibevent eve(false);
     Loop loop(&eve);
 
